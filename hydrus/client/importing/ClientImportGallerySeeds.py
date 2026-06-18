@@ -287,15 +287,11 @@ class GallerySeed( HydrusSerialisable.SerialisableBase ):
         
     
     def AddParsedPost( self, parsed_post: ClientParsingResults.ParsedPost ):
-        
+
         parsed_request_headers = parsed_post.GetHTTPHeaders()
-        
+
         self.AddRequestHeaders( parsed_request_headers )
-        
-        tags = parsed_post.GetTags()
-        
-        self.AddExternalFilterableTags( tags )
-        
+
         self._UpdateModified()
         
     
